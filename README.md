@@ -72,21 +72,21 @@ This project intentionally avoids runtime AI generation.
 ```text
 Deepthought_Reflection_Agent/
 │── tree/
-│   ├── reflection-tree.tsv                    Main tree logic
-│   └── tree-diagram.md                        Visual flow representation
+│   ├── reflection-tree.tsv                    # Main tree logic
+│   └── tree-diagram.md                        # Visual flow representation
 │
 │── agent/
-│   ├── main.py                                Starts the reflection session
-│   ├── parser.py                              Loads TSV tree data
-│   └── runner.py                              Runs tree logic and branching
+│   ├── main.py                                # Starts the reflection session
+│   ├── parser.py                              # Loads TSV tree data
+│   └── runner.py                              # Runs tree logic and branching
 │
 │── transcripts/
-│   ├── persona1.md
-│   └── persona2.md
+│   ├── persona1.md                            # Negative persona sample                       
+│   └── persona2.md                            # Positive persona sample 
 │
-│── README.md
-│── write-up.md
-│── requirements.txt
+│── README.md                                  # Project overview guide
+│── write-up.md                                # Design reasoning document
+│── requirements.txt                           # Python dependency list
 ```
 
 ## ▶️ How to Run
@@ -96,7 +96,7 @@ Deepthought_Reflection_Agent/
 Clone repo:
 
 ```bash
-git clone YOUR_REPO_LINK
+git clone https://github.com/AkarshKumar1/DeepThought_Reflection_Agent
 ```
 
 ### Step 2
@@ -134,10 +134,10 @@ The system then continues through all three axes and gives a final summary.
 
   If user selects:
 
-    Productive
-    Quick adaptation
-    Helped someone
-    Customer impact
+  - Productive
+  - Quick adaptation
+  - Helped someone
+  - Customer impact
 
 Then output path will always remain the same.
 
@@ -145,26 +145,26 @@ No randomness involved.
 
 ## 🧪 Technologies Used
 
-Python 3
-TSV data structure
-CLI Interface
-Rule-based branching engine
+- Python 3
+- TSV data structure
+- CLI Interface
+- Rule-based branching engine
 
 ## 🎯 Key Design Principles
 
- No moralizing tone
- Reflection over judgment
- Simplicity over complexity
- Psychological realism
- Structured conversation flow
+ - No moralizing tone
+ - Reflection over judgment
+ - Simplicity over complexity
+ - Psychological realism
+ - Structured conversation flow
 
 ## 🚀 Future Improvements
 
  If expanded further:
 
-   Web UI version
-   Save daily history
-   Personal growth dashboard
-   Analytics insights
-   Better adaptive summaries
-   Export reports
+   - Web UI version
+   - Save daily history
+   - Personal growth dashboard
+   - Analytics insights
+   - Better adaptive summaries
+   - Export reports
