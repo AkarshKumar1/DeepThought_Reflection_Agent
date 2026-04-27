@@ -1,0 +1,1 @@
+# No external dependencies are required for this project, so the requirements.txt file is empty.

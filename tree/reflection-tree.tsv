@@ -1,0 +1,51 @@
+id	parentId	type	text	options	target	signal
+START	null	start	Good evening. Let's look at your day.			
+Q_OPEN	START	question	How would you describe your day overall?	Productive|Mixed|Tough|Frustrating		
+D_OPEN	Q_OPEN	decision		answer=Productive|Mixed:A1_Q1_HIGH;answer=Tough|Frustrating:A1_Q1_LOW		
+
+A1_Q1_HIGH	D_OPEN	question	When something went well today, what mattered most?	My preparation|My persistence|Team support|Quick adaptation		axis1:internal
+A1_Q1_LOW	D_OPEN	question	When things became difficult, what was your first reaction?	Find what I could control|Wait for help|Feel stuck|Blame circumstances		axis1:external
+
+A1_Q2_HIGH	A1_Q1_HIGH	question	When plans changed, how did you respond?	Adjusted quickly|Asked for guidance|Lost momentum|Ignored it		axis1:internal
+A1_Q2_LOW	A1_Q1_LOW	question	What slowed recovery most today?	Delay from others|My hesitation|Unclear priorities|Bad luck		axis1:external
+
+A1_D1	A1_Q2_HIGH	decision		answer=Adjusted quickly|My preparation|My persistence:A1_R_INT;answer=Asked for guidance|Lost momentum|Ignored it:A1_R_MIX
+A1_D2	A1_Q2_LOW	decision		answer=Find what I could control|My hesitation:A1_R_SHIFT;answer=Wait for help|Feel stuck|Blame circumstances|Delay from others|Bad luck:A1_R_EXT
+
+A1_R_INT	A1_D1	reflection	You saw your own role in today's outcomes. That's agency — progress starts there.			axis1:internal
+A1_R_MIX	A1_D1	reflection	You had some control and some friction. Noticing both is more useful than blaming either side.			axis1:internal
+A1_R_SHIFT	A1_D2	reflection	Even on a hard day, you noticed where your choices mattered. That's the doorway to growth.			axis1:internal
+A1_R_EXT	A1_D2	reflection	Tough days pull attention outward. Fair enough. But somewhere in there, you still made choices.			axis1:external
+
+B12_A	A1_R_INT	bridge	Now let's shift from how you handled today — to what you gave today.		A2_Q1	
+B12_B	A1_R_MIX	bridge	Now let's shift from how you handled today — to what you gave today.		A2_Q1	
+B12_C	A1_R_SHIFT	bridge	Now let's shift from how you handled today — to what you gave today.		A2_Q1	
+B12_D	A1_R_EXT	bridge	Now let's shift from how you handled today — to what you gave today.		A2_Q1	
+
+A2_Q1	null	question	Which moment sounds most like today?	I helped someone unasked|I completed only my tasks|I felt overlooked|I solved an extra problem		axis2:contribution
+A2_Q2	A2_Q1	question	What did you focus on most?	Team progress|My recognition|Finishing work well|Who wasn't doing enough		
+
+A2_D1	A2_Q2	decision		answer=I helped someone unasked|I solved an extra problem|Team progress|Finishing work well:A2_R_CON;answer=I felt overlooked|My recognition|Who wasn't doing enough:A2_R_ENT
+
+A2_R_CON	A2_D1	reflection	You were oriented toward contribution today. People who add value build trust over time.			axis2:contribution
+A2_R_ENT	A2_D1	reflection	Wanting fairness is normal. But contribution usually creates more leverage than keeping score.			axis2:entitlement
+
+B23_A	A2_R_CON	bridge	Now let's move from what you gave — to how widely you saw today's impact.		A3_Q1	
+B23_B	A2_R_ENT	bridge	Now let's move from what you gave — to how widely you saw today's impact.		A3_Q1	
+
+A3_Q1	null	question	When you think about today's biggest challenge, who comes to mind first?	Just me|My team|A colleague who needed help|The customer/end user		
+A3_Q2	A3_Q1	question	What gave today's work meaning?	My personal targets|Shared success|Helping someone else|Serving a bigger purpose		
+
+A3_D1	A3_Q2	decision		answer=Just me|My personal targets:A3_R_SELF;answer=My team|Shared success:A3_R_TEAM;answer=A colleague who needed help|Helping someone else|The customer/end user|Serving a bigger purpose:A3_R_WIDE
+
+A3_R_SELF	A3_D1	reflection	Your focus was close to home today. That's human. Sometimes widening the frame reduces stress.			axis3:self
+A3_R_TEAM	A3_D1	reflection	You connected your effort to shared outcomes. That usually creates resilience and energy.			axis3:others
+A3_R_WIDE	A3_D1	reflection	You looked beyond yourself today. Contribution to something larger is a deep source of meaning.			axis3:others
+
+SUMMARY_A	A3_R_SELF	summary	Today you reflected on control, contribution, and perspective. Your next growth edge may be widening your frame beyond immediate pressure.		
+SUMMARY_B	A3_R_TEAM	summary	Today you balanced ownership with shared progress. Keep building value through others.		
+SUMMARY_C	A3_R_WIDE	summary	Today you showed ownership, contribution, and broad perspective. That's how meaningful careers are built.		
+
+END1	SUMMARY_A	end	See you tomorrow.			
+END2	SUMMARY_B	end	See you tomorrow.			
+END3	SUMMARY_C	end	See you tomorrow.			

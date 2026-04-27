@@ -1,0 +1,13 @@
+graph TD
+
+START --> Q_OPEN
+Q_OPEN --> D_OPEN
+D_OPEN --> A1_Q1_HIGH
+D_OPEN --> A1_Q1_LOW
+
+A1 --> B12
+B12 --> A2_Q1
+A2 --> B23
+B23 --> A3_Q1
+A3 --> SUMMARY
+SUMMARY --> END
